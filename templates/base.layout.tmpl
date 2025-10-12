@@ -10,6 +10,7 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css"
               integrity="sha384-B0vP5xmATw1+K9KRQjQERJvTumQW0nPEzvF6L/Z6nronJ3oUOFUFpCjEUQouq2+l"
               crossorigin="anonymous">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notie@4.3.1/dist/notie.min.css">
 
         <style>
             .my-footer {
@@ -19,6 +20,14 @@
                 padding: 1em;
                 color: white;
                 font-size: 80%;
+            }
+
+            .room-image {
+                max-width: 50%;
+            }
+
+            .notie-container {
+                box-shadow: none;
             }
         </style>
 
@@ -48,8 +57,8 @@
                         Rooms
                     </a>
                     <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                        <a class="dropdown-item" href="#">General's Quarters</a>
-                        <a class="dropdown-item" href="#">Major's Suite</a>
+                        <a class="dropdown-item" href="/generals-quarters">General's Quarters</a>
+                        <a class="dropdown-item" href="/majors-suite">Major's Suite</a>
                     </div>
                 </li>
                 <li class="nav-item">
@@ -87,6 +96,26 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-Piv4xVNRyMGpqkS2by6br4gNJ7DXjqk09RmUpJ8jgGtD7zP9yug3goQfGII0yAns"
             crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/notie@4.3.1/dist/notie.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        function notify(msg, msgType) {
+            notie.alert({
+                type: msgType,
+                text: msg,
+            })
+        }
+
+        function notifyModal(title, html, icon, confirmButtonText) {
+            Swal.fire({
+                title: title,
+                html: html,
+                icon: icon,
+                confirmButtonText: confirmButtonText
+            })
+        }
+    </script>
 
     {{block "js" .}}
 
