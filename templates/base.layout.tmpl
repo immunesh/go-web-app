@@ -11,25 +11,7 @@
               integrity="sha384-B0vP5xmATw1+K9KRQjQERJvTumQW0nPEzvF6L/Z6nronJ3oUOFUFpCjEUQouq2+l"
               crossorigin="anonymous">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notie@4.3.1/dist/notie.min.css">
-
-        <style>
-            .my-footer {
-                height: 5em;
-                background-color: #163b65;
-                margin-top: 1.5em;
-                padding: 1em;
-                color: white;
-                font-size: 80%;
-            }
-
-            .room-image {
-                max-width: 50%;
-            }
-
-            .notie-container {
-                box-shadow: none;
-            }
-        </style>
+        <link rel="stylesheet" type="text/css" href="/static/css/styles.css">
 
         {{block "css" .}}
 
@@ -115,6 +97,103 @@
                 confirmButtonText: confirmButtonText
             })
         }
+
+        function Prompt() {
+            let toast = function(c) {
+                const {
+                    msg = "",
+                    icon = "success",
+                    position = "top-end"
+                } = c;
+
+                const Toast = Swal.mixin({
+                    toast: true,
+                    title: msg,
+                    position: position,
+                    icon: icon,
+                    showConfirmButton: false,
+                    timer: 3000,
+                    timerProgressBar: true,
+                })
+
+                Toast.fire({})
+            }
+
+            let success = function(c) {
+                const {
+                    msg = "",
+                    title = "",
+                    footer = ""
+                } = c;
+
+                Swal.fire({
+                    icon: 'success',
+                    title: title,
+                    text: msg,
+                    footer: footer,
+                })
+            }
+
+            let error = function(c) {
+                const {
+                    msg = "",
+                    title = "",
+                    footer = ""
+                } = c;
+
+                Swal.fire({
+                    icon: 'error',
+                    title: title,
+                    text: msg,
+                    footer: footer,
+                })
+            }
+
+            let custom = async function(c) {
+                const {
+                    msg = "",
+                    title = ""
+                } = c;
+
+                const { value: formValues } = await Swal.fire({
+                    title: title,
+                    html: msg,
+                    backdrop: false,
+                    focusConfirm: false,
+                    showCancelButton: true,
+                    willOpen: () => {
+                        const elem = document.getElementById('reservation-dates-modal');
+                        const rangepicker = new DateRangePicker(elem, {
+                            format: 'yyyy-mm-dd',
+                            showOnFocus: true,
+                        });
+                    },
+                    didOpen: () => {
+                        document.getElementById('start').removeAttribute('disabled');
+                        document.getElementById('end').removeAttribute('disabled');
+                    },
+                    preConfirm: () => {
+                        return [
+                            document.getElementById('start').value,
+                            document.getElementById('end').value
+                        ]
+                    }
+                })
+
+                if (formValues) {
+                    Swal.fire(JSON.stringify(formValues))
+                }
+            }
+
+            return {
+                toast: toast,
+                success: success,
+                error: error,
+                custom: custom,
+            }
+        }
+
+        let attention = Prompt();
     </script>
 
     {{block "js" .}}

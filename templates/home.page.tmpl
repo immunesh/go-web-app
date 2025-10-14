@@ -1,5 +1,33 @@
 {{template "base" .}}
 
+{{define "css"}}
+    <style>
+        /* Example: Styling by HTML tag */
+        /* p {
+            color: red;
+        } */
+
+        /* Example: Styling by class (starts with .) */
+        .para-class {
+            font-size: 3em;
+        }
+
+        .second-class {
+            color: red;
+        }
+
+        /* Example: Styling by ID (starts with #) */
+        #last-para {
+            text-decoration: underline;
+        }
+
+        /* Example: Overriding Bootstrap button styling */
+        .btn-primary:not(:disabled):not(.disabled) {
+            border-color: aqua;
+        }
+    </style>
+{{end}}
+
 {{define "content"}}
     <div id="main-carousel" class="carousel slide carousel-fade" data-ride="carousel">
         <ol class="carousel-indicators">
@@ -56,8 +84,52 @@
 
         <div class="row">
             <div class="col text-center">
-                <button class="btn btn-outline-secondary" onclick="notifyModal('title', '<em>Hello World</em>', 'success', 'My text for the button')">Click Me!</button>
+                <button class="btn btn-outline-secondary" id="check-availability-btn">Click Me!</button>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col">
+                <h2>CSS Selector Examples</h2>
+                
+                <p id="my-paragraph">This is some text with an ID (no special styling applied).</p>
+                
+                <p class="para-class">This paragraph has class "para-class" (large font).</p>
+                
+                <p class="para-class second-class">This paragraph has TWO classes: "para-class" and "second-class" (large font + red).</p>
+                
+                <p class="para-class">This paragraph has class "para-class" only (large font, not red).</p>
+                
+                <p id="last-para">This paragraph has ID "last-para" (underlined).</p>
             </div>
         </div>
     </div>
+{{end}}
+
+{{define "js"}}
+    <script>
+        document.getElementById("check-availability-btn").addEventListener("click", function() {
+            let html = `
+                <form id="check-availability-form" action="" method="post" novalidate class="needs-validation">
+                    <div class="form-row">
+                        <div class="col">
+                            <div class="form-row" id="reservation-dates-modal">
+                                <div class="col">
+                                    <input disabled required class="form-control" type="text" name="start" id="start" placeholder="Arrival">
+                                </div>
+                                <div class="col">
+                                    <input disabled required class="form-control" type="text" name="end" id="end" placeholder="Departure">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            `;
+            
+            attention.custom({
+                msg: html,
+                title: "Choose your dates"
+            });
+        });
+    </script>
 {{end}}
