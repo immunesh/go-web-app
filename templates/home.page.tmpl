@@ -78,7 +78,7 @@
 
         <div class="row">
             <div class="col text-center">
-                <a href="/search-availability" class="btn btn-success">Make Reservation Now</a>
+                <button class="btn btn-success" id="book-now-btn">Make Reservation Now</button>
             </div>
         </div>
 
@@ -108,6 +108,32 @@
 
 {{define "js"}}
     <script>
+        // Book Now button - Main green button
+        document.getElementById("book-now-btn").addEventListener("click", function() {
+            let html = `
+                <form id="check-availability-form" action="" method="post" novalidate class="needs-validation">
+                    <div class="form-row">
+                        <div class="col">
+                            <div class="form-row" id="reservation-dates-modal">
+                                <div class="col">
+                                    <input disabled required class="form-control" type="text" name="start" id="start" placeholder="Arrival">
+                                </div>
+                                <div class="col">
+                                    <input disabled required class="form-control" type="text" name="end" id="end" placeholder="Departure">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            `;
+            
+            attention.custom({
+                msg: html,
+                title: "Choose your dates"
+            });
+        });
+
+        // Check Availability button - Test button
         document.getElementById("check-availability-btn").addEventListener("click", function() {
             let html = `
                 <form id="check-availability-form" action="" method="post" novalidate class="needs-validation">
