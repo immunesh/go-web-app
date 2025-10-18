@@ -4,12 +4,18 @@
     <div class="container">
         <div class="row">
             <div class="col">
+                {{$res := index .Data "reservation"}}
                 <h1>Make Reservation</h1>
 
-                <form method="post" action="" class="needs-validation" novalidate>
+                <form method="post" action="/make-reservation" class="" novalidate>
+                    <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+                    
                     <div class="form-group mt-5">
                         <label for="first_name">First Name:</label>
-                        <input type="text" name="first_name" id="first_name" class="form-control" required autocomplete="off">
+                        {{with .Form.Errors.Get "first_name"}}
+                            <label class="text-danger">{{.}}</label>
+                        {{end}}
+                        <input type="text" name="first_name" id="first_name" value="{{$res.FirstName}}" class="form-control {{with .Form.Errors.Get "first_name"}}is-invalid{{end}}" required autocomplete="off">
                         <div class="valid-feedback">
                             Looks good!
                         </div>
@@ -20,7 +26,10 @@
 
                     <div class="form-group">
                         <label for="last_name">Last Name:</label>
-                        <input type="text" name="last_name" id="last_name" class="form-control" required autocomplete="off">
+                        {{with .Form.Errors.Get "last_name"}}
+                            <label class="text-danger">{{.}}</label>
+                        {{end}}
+                        <input type="text" name="last_name" id="last_name" value="{{$res.LastName}}" class="form-control {{with .Form.Errors.Get "last_name"}}is-invalid{{end}}" required autocomplete="off">
                         <div class="valid-feedback">
                             Looks good!
                         </div>
@@ -31,7 +40,10 @@
 
                     <div class="form-group">
                         <label for="email">Email:</label>
-                        <input type="email" name="email" id="email" class="form-control" required autocomplete="off">
+                        {{with .Form.Errors.Get "email"}}
+                            <label class="text-danger">{{.}}</label>
+                        {{end}}
+                        <input type="email" name="email" id="email" value="{{$res.Email}}" class="form-control {{with .Form.Errors.Get "email"}}is-invalid{{end}}" required autocomplete="off">
                         <div class="valid-feedback">
                             Looks good!
                         </div>
@@ -42,7 +54,10 @@
 
                     <div class="form-group">
                         <label for="phone">Phone Number:</label>
-                        <input type="text" name="phone" id="phone" class="form-control" required autocomplete="off">
+                        {{with .Form.Errors.Get "phone"}}
+                            <label class="text-danger">{{.}}</label>
+                        {{end}}
+                        <input type="text" name="phone" id="phone" value="{{$res.Phone}}" class="form-control {{with .Form.Errors.Get "phone"}}is-invalid{{end}}" required autocomplete="off">
                         <div class="valid-feedback">
                             Looks good!
                         </div>

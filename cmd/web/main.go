@@ -1,15 +1,17 @@
 package main
 
 import (
+	"encoding/gob"
 	"fmt"
 	"log"
 	"net/http"
 	"time"
 
 	"github.com/alexedwards/scs/v2"
-	"github.com/tsawler/bookings-app/pkg/config"
-	"github.com/tsawler/bookings-app/pkg/handlers"
-	"github.com/tsawler/bookings-app/pkg/render"
+	"github.com/tsawler/bookings-app/internal/config"
+	"github.com/tsawler/bookings-app/internal/handlers"
+	"github.com/tsawler/bookings-app/internal/models"
+	"github.com/tsawler/bookings-app/internal/render"
 )
 
 const portNumber = ":8080"
@@ -21,6 +23,9 @@ var session *scs.SessionManager
 func main() {
 	// change this to true when in production
 	app.InProduction = false
+
+	// Register types that will be stored in the session
+	gob.Register(models.Reservation{})
 
 	// set up the session
 	session = scs.New()
